@@ -23,6 +23,7 @@ Dansk drifts- og installationsmanual til et nyt Proxmox-miljø med mindst tre fy
 10. [Opsæt central identitet, rettigheder og MFA](docs/10-identitet-og-mfa.md)
 11. [Planlæg VLAN, firewall og fjernadgang via VPN](docs/11-netvaerk-firewall-vpn.md)
 12. [Automatisér VM-oprettelse med Terraform og Ansible](docs/12-terraform-og-ansible.md)
+13. [Migrér fra Hyper-V og VMware til Proxmox VE](docs/13-migration-hyperv-vmware.md)
 
 Det komplette [Terraform- og Ansible-eksempel](examples/terraform-ansible/README.md) indeholder konfiguration, inventory-skabelon og playbook.
 
