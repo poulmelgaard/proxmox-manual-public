@@ -1,0 +1,45 @@
+---
+- name: Configure the Debian pilot VM
+  hosts: pve_pilot
+  gather_facts: false
+  become: true
+
+  pre_tasks:
+    - name: Wait for SSH and Python
+      ansible.builtin.wait_for_connection:
+        timeout: 300
+      become: false
+
+    - name: Wait for Cloud-Init to finish
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Deploy the pilot start page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "<!doctype html><title>Proxmox pilot</title><p>Configured by Ansible</p>\n"
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Enable and start Nginx
+      ansible.builtin.systemd_service:
+        name: nginx
+        enabled: true
+        state: started
+
+    - name: Verify the local HTTP response
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        return_content: true
+      register: pilot_http
+      failed_when: pilot_http.status != 200 or 'Configured by Ansible' not in pilot_http.content
+      when: not ansible_check_mode

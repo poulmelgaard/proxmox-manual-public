@@ -1,0 +1,10 @@
+/.terraform/
+/terraform.tfvars
+/*.auto.tfvars
+/*.auto.tfvars.json
+/terraform.tfvars.json
+/*.tfstate*
+/*.tfplan
+/crash*.log
+/ansible/inventory.yml
+/.env

@@ -1,0 +1,12 @@
+proxmox_endpoint    = "https://pve01.example.net:8006/"
+node_name           = "pve01"
+template_id         = 9000
+vm_id               = 120
+vm_name             = "debian-pilot"
+datastore_id        = "vm-rbd"
+bridge              = "vmbr1"
+vlan_id             = 110
+ipv4_cidr           = "10.10.110.120/24"
+ipv4_gateway        = "10.10.110.1"
+dns_servers         = ["10.10.110.1"]
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"
